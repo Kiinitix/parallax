@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "decision-support-framework"
+version = "0.1.0"
+description = "Local multi-agent decision support system using LangGraph and Ollama"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-ollama>=0.2.0",
+    "chromadb>=0.5.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "gradio>=4.0.0",
+    "streamlit>=1.38.0",
+    "pydantic>=2.8.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.0",
+    "rich>=13.8.0",
+    "tenacity>=9.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

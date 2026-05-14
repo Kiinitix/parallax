@@ -1,0 +1,4 @@
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODELS=D:\new-project\ollama-models
+LOG_LEVEL=INFO
+CHROMA_PERSIST_DIR=D:\new-project\data\chroma

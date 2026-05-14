@@ -1,0 +1,10 @@
+vector_store:
+  provider: chromadb
+  persist_dir: D:\new-project\data\chroma
+  collection_name: decision_memory
+  embedding_model: nomic-embed-text
+  embedding_base_url: http://localhost:11434
+
+retrieval:
+  top_k: 5
+  score_threshold: 0.3

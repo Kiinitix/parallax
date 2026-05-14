@@ -1,0 +1,37 @@
+# Agent configuration — change models and parameters here without touching code
+
+defaults:
+  temperature: 0.7
+  timeout_seconds: 120
+  max_retries: 3
+
+agents:
+  intake:
+    model: phi3
+    temperature: 0.3
+    description: "Parses and structures the raw input problem"
+
+  research:
+    model: mistral
+    temperature: 0.5
+    description: "Retrieves and summarises relevant context"
+
+  domain_expert:
+    model: mistral
+    temperature: 0.7
+    description: "Analyses from multiple domain perspectives"
+
+  critic:
+    model: phi3
+    temperature: 0.6
+    description: "Challenges assumptions and finds weaknesses"
+
+  synthesis:
+    model: llama3
+    temperature: 0.4
+    description: "Aggregates all inputs into a final recommendation"
+
+  confidence:
+    model: phi3
+    temperature: 0.2
+    description: "Scores certainty of the final decision"

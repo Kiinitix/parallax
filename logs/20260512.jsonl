@@ -1,0 +1,104 @@
+{"ts": "2026-05-12T06:14:23.382876", "level": "INFO", "logger": "graph.builder", "msg": "Building graph..."}
+{"ts": "2026-05-12T06:14:23.399984", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-12T06:14:23.417613", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-12T06:14:23.418049", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-12T06:14:33.568410", "level": "DEBUG", "logger": "agent.intake", "msg": "Response (787 chars): PROBLEM_STATEMENT: The core problem at hand involves deciding whether to prioritize building a mobile app or a web appli..."}
+{"ts": "2026-05-12T06:14:33.569552", "level": "INFO", "logger": "agent.intake", "msg": "intake done in 10.2s"}
+{"ts": "2026-05-12T06:14:33.572338", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-12T06:14:33.572992", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-12T06:15:06.590299", "level": "DEBUG", "logger": "agent.research", "msg": "Response (3227 chars):  Title: Research Summary for Prioritizing Mobile App vs Web Application Development for a Startup\n\n1. Key background kno..."}
+{"ts": "2026-05-12T06:15:06.591881", "level": "INFO", "logger": "agent.research", "msg": "research done in 33.0s"}
+{"ts": "2026-05-12T06:15:06.594433", "level": "INFO", "logger": "agent.domain_expert", "msg": "[bold]domain_expert[/bold] starting"}
+{"ts": "2026-05-12T06:15:06.594663", "level": "DEBUG", "logger": "agent.domain_expert", "msg": "Calling mistral | temp=0.7"}
+{"ts": "2026-05-12T06:15:31.872648", "level": "DEBUG", "logger": "agent.domain_expert", "msg": "Response (2475 chars):  PERSPECTIVE: Practical Feasibility\nANALYSIS: Given the limited budget resources, developing a mobile app may prove to b..."}
+{"ts": "2026-05-12T06:15:31.874416", "level": "INFO", "logger": "agent.domain_expert", "msg": "domain_expert done in 25.3s"}
+{"ts": "2026-05-12T06:15:31.877077", "level": "INFO", "logger": "agent.critic", "msg": "[bold]critic[/bold] starting"}
+{"ts": "2026-05-12T06:15:31.877703", "level": "DEBUG", "logger": "agent.critic", "msg": "Calling phi3 | temp=0.6"}
+{"ts": "2026-05-12T06:16:07.617886", "level": "DEBUG", "logger": "agent.critic", "msg": "Response (5362 chars): ASSUMPTIONS:\n- <assumption 1>: Customers have a clear preference between mobile apps and web applications. This assumpti..."}
+{"ts": "2026-05-12T06:16:07.619239", "level": "INFO", "logger": "agent.critic", "msg": "critic done in 35.7s"}
+{"ts": "2026-05-12T06:16:07.622081", "level": "INFO", "logger": "agent.synthesis", "msg": "[bold]synthesis[/bold] starting"}
+{"ts": "2026-05-12T06:16:07.622598", "level": "DEBUG", "logger": "agent.synthesis", "msg": "Calling llama3 | temp=0.4"}
+{"ts": "2026-05-12T06:17:00.504279", "level": "DEBUG", "logger": "agent.synthesis", "msg": "Response (1998 chars): **Recommendation:**\n\nPrioritize developing a web application over a mobile app for your startup. This decision is based ..."}
+{"ts": "2026-05-12T06:17:00.505552", "level": "INFO", "logger": "agent.synthesis", "msg": "synthesis done in 52.9s"}
+{"ts": "2026-05-12T06:17:00.507749", "level": "INFO", "logger": "agent.confidence", "msg": "[bold]confidence[/bold] starting"}
+{"ts": "2026-05-12T06:17:00.508219", "level": "DEBUG", "logger": "agent.confidence", "msg": "Calling phi3 | temp=0.2"}
+{"ts": "2026-05-12T06:17:17.418000", "level": "DEBUG", "logger": "agent.confidence", "msg": "Response (1462 chars): **Confidence Score: 0.65**\n\nThe recommendation to prioritize a web application over developing a mobile app for the star..."}
+{"ts": "2026-05-12T06:17:17.419654", "level": "WARNING", "logger": "agent.confidence", "msg": "Could not parse confidence score from: ''"}
+{"ts": "2026-05-12T06:17:17.422413", "level": "INFO", "logger": "agent.confidence", "msg": "confidence done in 16.9s"}
+{"ts": "2026-05-12T07:53:28.782346", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (0 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T07:53:39.991671", "level": "DEBUG", "logger": "memory.store", "msg": "Stored doc fd38f818 from source 'test'"}
+{"ts": "2026-05-12T07:53:40.092615", "level": "DEBUG", "logger": "memory.store", "msg": "Retrieved doc (similarity=0.89) from 'test'"}
+{"ts": "2026-05-12T07:53:40.093765", "level": "INFO", "logger": "memory.store", "msg": "Retrieved 1 relevant docs for query"}
+{"ts": "2026-05-12T07:53:40.102780", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: calculator"}
+{"ts": "2026-05-12T07:53:40.102973", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: file_reader"}
+{"ts": "2026-05-12T07:53:40.103019", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: summariser"}
+{"ts": "2026-05-12T07:53:40.105014", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: calculator"}
+{"ts": "2026-05-12T07:53:40.106374", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: file_reader"}
+{"ts": "2026-05-12T07:55:27.034960", "level": "INFO", "logger": "graph.builder", "msg": "Building graph..."}
+{"ts": "2026-05-12T07:55:27.050010", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-12T07:55:27.061217", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-12T07:55:27.061984", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-12T07:55:36.191574", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-12T07:55:39.729133", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-12T07:55:41.333196", "level": "ERROR", "logger": "agent.intake", "msg": "intake failed after 14.3s: llama runner process has terminated: cudaMalloc failed: out of memory\nllama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache\npanic: (status code: 500)"}
+{"ts": "2026-05-12T07:55:41.336434", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-12T07:55:42.413305", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (1 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T07:55:44.482716", "level": "DEBUG", "logger": "memory.store", "msg": "Retrieved doc (similarity=0.77) from 'test'"}
+{"ts": "2026-05-12T07:55:44.483838", "level": "INFO", "logger": "memory.store", "msg": "Retrieved 1 relevant docs for query"}
+{"ts": "2026-05-12T07:55:44.485276", "level": "INFO", "logger": "agent.research", "msg": "RAG: retrieved 1 docs from memory"}
+{"ts": "2026-05-12T07:55:44.485566", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-12T07:56:17.945561", "level": "DEBUG", "logger": "agent.research", "msg": "Response (2581 chars):  Title: Comparative Analysis of Web Apps vs Native Mobile Apps for Early-Stage Startups\n\n1. Key Background Knowledge Rel..."}
+{"ts": "2026-05-12T09:53:44.686267", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (1 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T09:53:46.719595", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: calculator"}
+{"ts": "2026-05-12T09:53:46.719717", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: file_reader"}
+{"ts": "2026-05-12T09:53:46.719791", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: summariser"}
+{"ts": "2026-05-12T09:53:46.721878", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: calculator"}
+{"ts": "2026-05-12T09:53:46.723529", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: file_reader"}
+{"ts": "2026-05-12T09:55:40.346581", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (1 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T09:55:43.724106", "level": "DEBUG", "logger": "memory.store", "msg": "Stored doc fd38f818 from source 'test'"}
+{"ts": "2026-05-12T09:55:43.800210", "level": "DEBUG", "logger": "memory.store", "msg": "Retrieved doc (similarity=0.89) from 'test'"}
+{"ts": "2026-05-12T09:55:43.801541", "level": "INFO", "logger": "memory.store", "msg": "Retrieved 1 relevant docs for query"}
+{"ts": "2026-05-12T09:55:43.805307", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: calculator"}
+{"ts": "2026-05-12T09:55:43.805385", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: file_reader"}
+{"ts": "2026-05-12T09:55:43.805432", "level": "DEBUG", "logger": "tools.registry", "msg": "Registered tool: summariser"}
+{"ts": "2026-05-12T09:55:43.806873", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: calculator"}
+{"ts": "2026-05-12T09:55:43.808668", "level": "INFO", "logger": "tools.registry", "msg": "Running tool: file_reader"}
+{"ts": "2026-05-12T09:56:14.713437", "level": "INFO", "logger": "graph.builder", "msg": "Building graph..."}
+{"ts": "2026-05-12T09:56:14.738229", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-12T09:56:14.747378", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-12T09:56:14.747793", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-12T09:56:24.687878", "level": "DEBUG", "logger": "agent.intake", "msg": "Response (853 chars): PROBLEM_STATEMENT: The user seeks advice on selecting an appropriate programming language for developing their backend A..."}
+{"ts": "2026-05-12T09:56:24.689477", "level": "INFO", "logger": "agent.intake", "msg": "intake done in 9.9s"}
+{"ts": "2026-05-12T09:56:24.691787", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-12T09:56:25.711079", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (1 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T09:56:27.855144", "level": "DEBUG", "logger": "memory.store", "msg": "Retrieved doc (similarity=0.80) from 'test'"}
+{"ts": "2026-05-12T09:56:27.856334", "level": "INFO", "logger": "memory.store", "msg": "Retrieved 1 relevant docs for query"}
+{"ts": "2026-05-12T09:56:27.857714", "level": "INFO", "logger": "agent.research", "msg": "RAG: retrieved 1 docs from memory"}
+{"ts": "2026-05-12T09:56:27.857859", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-12T09:56:59.184821", "level": "DEBUG", "logger": "agent.research", "msg": "Response (3648 chars):  1. Key Background Knowledge Relevant to This Problem:\n   - Backend API development involves creating a server-side appl..."}
+{"ts": "2026-05-12T09:57:03.281179", "level": "DEBUG", "logger": "memory.store", "msg": "Retrieved doc (similarity=0.80) from 'test'"}
+{"ts": "2026-05-12T09:57:03.282353", "level": "INFO", "logger": "memory.store", "msg": "Retrieved 1 relevant docs for query"}
+{"ts": "2026-05-12T09:57:03.283540", "level": "INFO", "logger": "agent.research", "msg": "research done in 38.6s"}
+{"ts": "2026-05-12T09:57:03.286487", "level": "INFO", "logger": "agent.domain_expert", "msg": "[bold]domain_expert[/bold] starting"}
+{"ts": "2026-05-12T09:57:03.286796", "level": "DEBUG", "logger": "agent.domain_expert", "msg": "Calling mistral | temp=0.7"}
+{"ts": "2026-05-12T09:57:28.333611", "level": "DEBUG", "logger": "agent.domain_expert", "msg": "Response (2422 chars):  **PERSPECTIVE: Practical Feasibility**\n\nANALYSIS: Given the project's technical requirements, JavaScript (Node.js) and ..."}
+{"ts": "2026-05-12T09:57:28.334996", "level": "INFO", "logger": "agent.domain_expert", "msg": "domain_expert done in 25.0s"}
+{"ts": "2026-05-12T09:57:28.337982", "level": "INFO", "logger": "agent.critic", "msg": "[bold]critic[/bold] starting"}
+{"ts": "2026-05-12T09:57:28.338196", "level": "DEBUG", "logger": "agent.critic", "msg": "Calling phi3 | temp=0.6"}
+{"ts": "2026-05-12T09:57:50.260562", "level": "DEBUG", "logger": "agent.critic", "msg": "Response (2275 chars): **Key Assumptions Being Made:**\n1. JavaScript (Node.js), Python, Java, and C# are among the top choices universally suit..."}
+{"ts": "2026-05-12T09:57:50.261761", "level": "INFO", "logger": "agent.critic", "msg": "critic done in 21.9s"}
+{"ts": "2026-05-12T09:57:50.264176", "level": "INFO", "logger": "agent.synthesis", "msg": "[bold]synthesis[/bold] starting"}
+{"ts": "2026-05-12T09:57:50.264384", "level": "DEBUG", "logger": "agent.synthesis", "msg": "Calling llama3 | temp=0.4"}
+{"ts": "2026-05-12T09:58:38.507668", "level": "DEBUG", "logger": "agent.synthesis", "msg": "Response (2654 chars): **FINAL SYNTHESIS**\n\nBased on the analysis, I recommend using **JavaScript (Node.js)** as the primary programming langua..."}
+{"ts": "2026-05-12T09:58:38.509154", "level": "INFO", "logger": "agent.synthesis", "msg": "synthesis done in 48.2s"}
+{"ts": "2026-05-12T09:58:38.511208", "level": "INFO", "logger": "agent.confidence", "msg": "[bold]confidence[/bold] starting"}
+{"ts": "2026-05-12T09:58:38.511519", "level": "DEBUG", "logger": "agent.confidence", "msg": "Calling phi3 | temp=0.2"}
+{"ts": "2026-05-12T09:58:50.981902", "level": "DEBUG", "logger": "agent.confidence", "msg": "Response (689 chars): **Confidence Score: 0.65**\n\n**Confidence Explanation:** The recommendation leans towards JavaScript (Node.js) due to its..."}
+{"ts": "2026-05-12T09:58:50.983421", "level": "WARNING", "logger": "agent.confidence", "msg": "Could not parse confidence score from: ''"}
+{"ts": "2026-05-12T09:58:50.984632", "level": "INFO", "logger": "agent.confidence", "msg": "confidence done in 12.5s"}
+{"ts": "2026-05-12T09:58:51.355613", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (1 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-12T09:58:54.760701", "level": "DEBUG", "logger": "memory.store", "msg": "Stored doc 00d87bbe from source '58dbe643'"}
+{"ts": "2026-05-12T09:58:55.072875", "level": "DEBUG", "logger": "memory.store", "msg": "Stored doc d8d7b38c from source '58dbe643'"}
+{"ts": "2026-05-12T09:58:55.409739", "level": "DEBUG", "logger": "memory.store", "msg": "Stored doc 91883c86 from source '58dbe643'"}
+{"ts": "2026-05-12T09:58:55.410875", "level": "INFO", "logger": "memory.store", "msg": "Stored 3 items from session 58dbe643"}
+{"ts": "2026-05-12T11:17:47.257634", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (4 docs) at D:\\new-project\\data\\chroma"}

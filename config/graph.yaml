@@ -1,0 +1,21 @@
+# Graph execution settings
+
+execution:
+  mode: sequential          # sequential | parallel
+  checkpoint: true          # save state between nodes
+  checkpoint_dir: D:\new-project\data\checkpoints
+
+flow:
+  entry_point: intake
+  nodes:
+    - intake
+    - research
+    - domain_expert
+    - critic
+    - synthesis
+    - confidence
+  exit_point: confidence
+
+timeouts:
+  per_agent_seconds: 120
+  total_run_seconds: 600

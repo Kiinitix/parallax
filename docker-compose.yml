@@ -1,0 +1,71 @@
+services:
+
+  # ── Ollama — local LLM runtime ─────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: dsf-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama       # model weights persist across rebuilds
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]         # remove these 4 lines if no NVIDIA GPU
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ── Model puller — runs once on first startup ──────────────────────────
+  model-puller:
+    image: ollama/ollama:latest
+    container_name: dsf-model-puller
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: >
+      sh -c "
+        ollama pull llama3 &&
+        ollama pull mistral &&
+        ollama pull phi3 &&
+        ollama pull nomic-embed-text &&
+        echo 'All models ready.'
+      "
+    volumes:
+      - ollama-models:/root/.ollama
+
+  # ── Main app ───────────────────────────────────────────────────────────
+  app:
+    build: .
+    container_name: dsf-app
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+      - LOG_LEVEL=INFO
+      - PYTHONPATH=/app
+    volumes:
+      - ./data:/app/data                  # persist chroma + history on host
+      - ./logs:/app/logs                  # persist logs on host
+      - ./config:/app/config              # edit config without rebuilding
+    stdin_open: true                      # needed for interactive CLI
+    tty: true
+    ports:
+      - "8000:8000"                       # FastAPI (Phase 6)
+      - "7860:7860"                       # Gradio  (Phase 6)
+      - "8501:8501"                       # Streamlit (Phase 6)
+    command: python -m src.interfaces.cli.interactive
+
+volumes:
+  ollama-models:                          # named volume — survives `docker compose down`

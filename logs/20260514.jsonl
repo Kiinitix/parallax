@@ -1,0 +1,38 @@
+{"ts": "2026-05-14T13:53:36.656491", "level": "INFO", "logger": "graph.builder", "msg": "Building graph \u2014 mode=full nodes=['intake', 'research', 'domain_expert', 'critic', 'synthesis', 'confidence']"}
+{"ts": "2026-05-14T13:53:36.670516", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-14T13:53:36.681188", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-14T13:53:36.683072", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-14T13:53:41.160569", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-14T13:53:43.163894", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-14T13:53:43.168323", "level": "ERROR", "logger": "agent.intake", "msg": "intake failed after 6.5s: model 'phi3' not found (status code: 404)"}
+{"ts": "2026-05-14T13:53:43.171440", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-14T13:53:46.190147", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (0 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-14T13:53:46.191402", "level": "DEBUG", "logger": "memory.store", "msg": "Memory store is empty \u2014 skipping retrieval"}
+{"ts": "2026-05-14T13:53:46.191588", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-14T13:53:50.625028", "level": "DEBUG", "logger": "memory.store", "msg": "Memory store is empty \u2014 skipping retrieval"}
+{"ts": "2026-05-14T13:53:50.625166", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-14T13:53:52.628307", "level": "DEBUG", "logger": "memory.store", "msg": "Memory store is empty \u2014 skipping retrieval"}
+{"ts": "2026-05-14T13:53:52.628484", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-14T13:53:52.633682", "level": "ERROR", "logger": "agent.research", "msg": "research failed after 9.5s: model 'mistral' not found (status code: 404)"}
+{"ts": "2026-05-14T13:53:52.637985", "level": "INFO", "logger": "agent.domain_expert", "msg": "[bold]domain_expert[/bold] starting"}
+{"ts": "2026-05-14T13:53:52.638310", "level": "DEBUG", "logger": "agent.domain_expert", "msg": "Calling mistral | temp=0.7"}
+{"ts": "2026-05-14T13:54:34.731007", "level": "INFO", "logger": "graph.builder", "msg": "Building graph \u2014 mode=full nodes=['intake', 'research', 'domain_expert', 'critic', 'synthesis', 'confidence']"}
+{"ts": "2026-05-14T13:54:34.749163", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-14T13:54:34.758223", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-14T13:54:34.759562", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-14T13:54:44.562365", "level": "DEBUG", "logger": "agent.intake", "msg": "Response (535 chars): PROBLEM_STATEMENT: The core problem is deciding whether to prioritize building a mobile app or a web application for my ..."}
+{"ts": "2026-05-14T13:54:44.563742", "level": "INFO", "logger": "agent.intake", "msg": "intake done in 9.8s"}
+{"ts": "2026-05-14T13:54:44.566784", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-14T13:54:46.032858", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (0 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-14T13:54:46.033767", "level": "DEBUG", "logger": "memory.store", "msg": "Memory store is empty \u2014 skipping retrieval"}
+{"ts": "2026-05-14T13:54:46.033924", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
+{"ts": "2026-05-14T13:54:53.992819", "level": "INFO", "logger": "graph.builder", "msg": "Building graph \u2014 mode=full nodes=['intake', 'research', 'domain_expert', 'critic', 'synthesis', 'confidence']"}
+{"ts": "2026-05-14T13:54:54.007006", "level": "INFO", "logger": "graph.builder", "msg": "Graph compiled successfully"}
+{"ts": "2026-05-14T13:54:54.018719", "level": "INFO", "logger": "agent.intake", "msg": "[bold]intake[/bold] starting"}
+{"ts": "2026-05-14T13:54:54.022098", "level": "DEBUG", "logger": "agent.intake", "msg": "Calling phi3 | temp=0.3"}
+{"ts": "2026-05-14T13:54:59.002746", "level": "DEBUG", "logger": "agent.intake", "msg": "Response (578 chars): PROBLEM_STATEMENT: The core problem is deciding whether to prioritize building a mobile app or a web app first for my st..."}
+{"ts": "2026-05-14T13:54:59.004736", "level": "INFO", "logger": "agent.intake", "msg": "intake done in 5.0s"}
+{"ts": "2026-05-14T13:54:59.008438", "level": "INFO", "logger": "agent.research", "msg": "[bold]research[/bold] starting"}
+{"ts": "2026-05-14T13:55:00.126779", "level": "INFO", "logger": "memory.store", "msg": "MemoryStore ready \u2014 collection 'decision_memory' (0 docs) at D:\\new-project\\data\\chroma"}
+{"ts": "2026-05-14T13:55:00.127700", "level": "DEBUG", "logger": "memory.store", "msg": "Memory store is empty \u2014 skipping retrieval"}
+{"ts": "2026-05-14T13:55:00.127853", "level": "DEBUG", "logger": "agent.research", "msg": "Calling mistral | temp=0.5"}
