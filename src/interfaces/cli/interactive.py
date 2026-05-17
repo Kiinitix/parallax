@@ -50,6 +50,11 @@ MODES = {
         "description": "4 agents — intake → research → critic → synthesis (focus on weaknesses)",
         "nodes": ["intake", "research", "critic", "synthesis"],
     },
+    "deliberate": {
+        "label": "Deliberation Mode",
+        "description": "8 agents — adds optimist + pessimist for explicit conflict before synthesis",
+        "nodes": ["intake", "research", "optimist", "pessimist", "domain_expert", "critic", "synthesis", "confidence"],
+    },
 }
 
 _active_mode = "full"
@@ -99,7 +104,7 @@ def cmd_ask(question: str) -> None:
 
     graph = build_graph(checkpointing=True, mode=_active_mode)
     config = {"configurable": {"thread_id": session_id}}
-    initial_state = make_initial_state(question, session_id)
+    initial_state = make_initial_state(question, session_id, deliberation=(_active_mode == "deliberate"))
 
     with console.status("[bold green]Agents thinking...[/bold green]", spinner="dots"):
         final_state = graph.invoke(initial_state, config=config)

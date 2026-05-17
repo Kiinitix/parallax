@@ -1,42 +1,76 @@
 """
-GraphState — the single source of truth flowing through every agent node.
-Every agent reads from this and writes back to it.
+GraphState — shared state flowing through every agent node.
+v3 adds security-specific fields for triage, vuln, threat model, and policy modes.
 """
 
-from typing import Annotated, Any
+from typing import Annotated
 from typing_extensions import TypedDict
 import operator
 
 
+class AgentPerspective(TypedDict):
+    agent:          str
+    position:       str
+    confidence:     float
+    assumptions:    list[str]
+    risks:          list[str]
+    recommendation: str
+
+
+class SecurityContext(TypedDict):
+    """Structured security metadata extracted by IntakeAgent in security modes."""
+    mode:             str        # triage | vuln | threat_model | policy
+    severity:         str        # critical | high | medium | low | unknown
+    affected_assets:  list[str]  # hostnames, services, IPs, components
+    indicators:       list[str]  # IOCs, CVE IDs, suspicious behaviours
+    mitre_tactics:    list[str]  # ATT&CK tactic tags if applicable
+    business_impact:  str        # what breaks if this is a real incident
+    time_sensitivity: str        # immediate | hours | days | low
+
+
 class GraphState(TypedDict):
     # ── Input ──────────────────────────────────────────────────────────────
-    raw_input: str                          # Original user question/problem
-    session_id: str                         # Unique ID for this run
+    raw_input:         str
+    session_id:        str
 
-    # ── Structured problem (set by IntakeAgent) ────────────────────────────
-    problem_statement: str                  # Cleaned, structured version
-    problem_type: str                       # e.g. "strategic", "technical", "ethical"
-    constraints: list[str]                  # Extracted constraints
-    goals: list[str]                        # Extracted goals
+    # ── Structured problem ─────────────────────────────────────────────────
+    problem_statement: str
+    problem_type:      str
+    constraints:       list[str]
+    goals:             list[str]
 
-    # ── Research context (set by ResearchAgent) ────────────────────────────
-    retrieved_context: list[str]            # Docs pulled from ChromaDB
-    research_summary: str                   # Synthesised research findings
+    # ── Research context ───────────────────────────────────────────────────
+    retrieved_context: list[str]
+    research_summary:  str
 
-    # ── Domain analysis (set by DomainExpertAgent) ────────────────────────
-    domain_analyses: Annotated[list[str], operator.add]  # Accumulates per domain
+    # ── Domain analysis ────────────────────────────────────────────────────
+    domain_analyses:   Annotated[list[str], operator.add]
 
-    # ── Critique (set by CriticAgent) ─────────────────────────────────────
-    assumptions: list[str]                  # Identified assumptions
-    weaknesses: list[str]                   # Identified weaknesses
-    critique_summary: str
+    # ── Deliberation ───────────────────────────────────────────────────────
+    deliberation_mode:  bool
+    agent_perspectives: Annotated[list[AgentPerspective], operator.add]
+    conflict_map:       list[str]
+    disagreement_score: float
 
-    # ── Final outputs (set by SynthesisAgent + ConfidenceAgent) ───────────
-    recommendation: str                     # Final recommendation
-    reasoning_trace: str                    # Full chain of reasoning
-    confidence_score: float                 # 0.0 – 1.0
+    # ── Security context (populated in security modes) ─────────────────────
+    security_mode:      bool
+    security_context:   SecurityContext
+    red_team_analysis:  str        # attacker perspective
+    compliance_analysis: str       # regulatory/policy perspective
+    recommended_actions: list[str] # ordered, actionable steps
+    escalation_required: bool      # should this go to senior staff / CISO
+
+    # ── Critique ───────────────────────────────────────────────────────────
+    assumptions:       list[str]
+    weaknesses:        list[str]
+    critique_summary:  str
+
+    # ── Final outputs ──────────────────────────────────────────────────────
+    recommendation:         str
+    reasoning_trace:        str
+    confidence_score:       float
     confidence_explanation: str
 
     # ── Metadata ───────────────────────────────────────────────────────────
-    errors: Annotated[list[str], operator.add]   # Accumulates any errors
-    agent_trace: Annotated[list[str], operator.add]  # Which agents ran + when
+    errors:      Annotated[list[str], operator.add]
+    agent_trace: Annotated[list[str], operator.add]

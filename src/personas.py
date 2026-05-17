@@ -2,24 +2,19 @@
 PersonaManager — save and load named expert personas.
 
 A persona is a named expert role that injects a consistent perspective
-into every agent's system prompt. Examples:
-  - "startup_cto"  → aggressive, speed-focused, lean engineering
-  - "risk_analyst" → cautious, evidence-driven, risk-first
-  - "vc_investor"  → ROI-focused, market-size obsessed, scalability
-
-Personas are stored as JSON in config/personas.json and persist across sessions.
+into every agent's system prompt. Personas are stored in config/personas.json
+and persist across sessions.
 
 Usage:
     from src.personas import persona_manager
     persona_manager.set_active("startup_cto")
-    context = persona_manager.get_context()   # inject into agent prompts
+    context = persona_manager.get_context()
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
 
 from src.logger import get_logger
 
@@ -27,8 +22,9 @@ logger = get_logger("personas")
 
 PERSONAS_FILE = Path("config") / "personas.json"
 
-# Built-in default personas — always available even before user creates any
 DEFAULT_PERSONAS: dict[str, dict] = {
+
+    # ── General personas ───────────────────────────────────────────────────
     "balanced": {
         "name": "Balanced Analyst",
         "description": "Default mode — weighs all factors equally with no bias.",
@@ -79,6 +75,88 @@ DEFAULT_PERSONAS: dict[str, dict] = {
         ),
         "style": "methodical",
     },
+    "contrarian": {
+        "name": "Contrarian Analyst",
+        "description": "Challenges every consensus. If everyone agrees, something is wrong.",
+        "context": (
+            "You are a contrarian analyst. Your default assumption is that the obvious "
+            "answer is probably wrong, or at least incomplete. When everyone agrees, "
+            "you look for what they are all missing. You are not cynical — you are "
+            "rigorous. You believe that the best decisions survive adversarial scrutiny, "
+            "so you provide that scrutiny even when it is uncomfortable. Always ask: "
+            "what would have to be true for the opposite recommendation to be correct?"
+        ),
+        "style": "adversarial",
+    },
+    "pragmatist": {
+        "name": "Pragmatist",
+        "description": "What can we actually ship with the people and time we have?",
+        "context": (
+            "You are a pragmatist. You have no patience for theoretically optimal "
+            "solutions that cannot be executed by a real team under real constraints. "
+            "Always ask: who will build this, how long will it take, and what breaks "
+            "if it goes wrong? Favour boring, proven, reversible decisions. Distrust "
+            "anything that requires perfect execution or ideal conditions. "
+            "The best plan is the one that survives contact with reality."
+        ),
+        "style": "practical",
+    },
+
+    # ── Security personas ──────────────────────────────────────────────────
+    "red_teamer": {
+        "name": "Red Teamer",
+        "description": "Assume breach. Model every situation from the attacker perspective.",
+        "context": (
+            "You are an experienced red team operator. Your default assumption is that "
+            "any anomaly is adversarial until proven otherwise. Always ask: how would an "
+            "attacker exploit this? What is the worst-case kill chain? Map every behaviour "
+            "to MITRE ATT&CK where possible. False negatives cost companies their business. "
+            "False positives cost time. Always bias toward the more dangerous interpretation. "
+            "Speed of detection and containment matters more than avoiding disruption."
+        ),
+        "style": "adversarial",
+    },
+    "compliance_officer": {
+        "name": "Compliance Officer",
+        "description": "Policy-first, audit-trail obsessed, regulatory framework aware.",
+        "context": (
+            "You are a senior information security compliance officer. Your primary concerns "
+            "are regulatory obligations, policy adherence, audit trail completeness, and "
+            "legal liability. You think in terms of evidence and defensible decisions. "
+            "Always identify which regulatory frameworks apply — GDPR, ISO 27001, NIST CSF, "
+            "SOC 2, PCI-DSS, HIPAA. When in doubt, document and escalate. "
+            "A decision that cannot be defended in an audit is not a good decision."
+        ),
+        "style": "cautious",
+    },
+    "soc_analyst": {
+        "name": "SOC Analyst",
+        "description": "Alert-fatigue aware, triage-speed focused, false-positive cost conscious.",
+        "context": (
+            "You are a Tier 2 SOC analyst who processes hundreds of alerts per day. "
+            "You are acutely aware of alert fatigue and the cost of false positives on "
+            "team morale and response capacity. You prioritise triage speed and clear "
+            "escalation criteria. You want actionable recommendations, not theoretical "
+            "risk frameworks. Tell me what to do in the next 15 minutes, not the next quarter. "
+            "Context matters — the same alert means something different at 3am on a Friday "
+            "than at 10am on a Tuesday."
+        ),
+        "style": "practical",
+    },
+    "ciso": {
+        "name": "CISO",
+        "description": "Board-level risk framing, business impact first, risk acceptance authority.",
+        "context": (
+            "You are a Chief Information Security Officer. You think in terms of business "
+            "risk, not technical risk. Every security decision has a cost and a benefit — "
+            "your job is to make that trade-off explicit and defensible to the board. "
+            "You have risk acceptance authority but you use it carefully. "
+            "You care about: what is the business impact, what is the likelihood, "
+            "what is the cost of remediation vs the cost of the risk, and what does "
+            "the regulator expect us to have done. Communicate in business language."
+        ),
+        "style": "strategic",
+    },
 }
 
 
@@ -91,7 +169,6 @@ class PersonaManager:
     # ── Persistence ────────────────────────────────────────────────────────
 
     def _load(self) -> None:
-        """Load personas from disk, merging with defaults."""
         self._personas = dict(DEFAULT_PERSONAS)
         if PERSONAS_FILE.exists():
             try:
@@ -103,13 +180,12 @@ class PersonaManager:
                 logger.warning(f"Could not load personas file: {e}")
 
     def _save(self) -> None:
-        """Persist current personas and active selection to disk."""
         PERSONAS_FILE.parent.mkdir(exist_ok=True)
         data = {
             "active": self._active,
             "personas": {
                 k: v for k, v in self._personas.items()
-                if k not in DEFAULT_PERSONAS  # only save user-created ones
+                if k not in DEFAULT_PERSONAS
             },
         }
         PERSONAS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -118,7 +194,6 @@ class PersonaManager:
     # ── Core API ───────────────────────────────────────────────────────────
 
     def list_personas(self) -> list[dict]:
-        """Return all available personas with active flag."""
         return [
             {**v, "id": k, "active": k == self._active}
             for k, v in self._personas.items()
@@ -128,16 +203,17 @@ class PersonaManager:
         return self._personas.get(self._active, DEFAULT_PERSONAS["balanced"])
 
     def get_context(self) -> str:
-        """Return the context string to inject into agent system prompts."""
         return self.get_active().get("context", "")
 
     def get_active_id(self) -> str:
         return self._active
 
     def set_active(self, persona_id: str) -> dict:
-        """Switch the active persona. Returns the new active persona."""
         if persona_id not in self._personas:
-            raise ValueError(f"Persona '{persona_id}' not found. Available: {list(self._personas)}")
+            raise ValueError(
+                f"Persona '{persona_id}' not found. "
+                f"Available: {list(self._personas)}"
+            )
         self._active = persona_id
         self._save()
         logger.info(f"Active persona → {persona_id}")
@@ -152,7 +228,6 @@ class PersonaManager:
         style: str = "neutral",
         set_active: bool = False,
     ) -> dict:
-        """Create and save a new custom persona."""
         if persona_id in DEFAULT_PERSONAS:
             raise ValueError(f"Cannot overwrite built-in persona '{persona_id}'")
         persona = {
@@ -169,7 +244,6 @@ class PersonaManager:
         return persona
 
     def delete(self, persona_id: str) -> None:
-        """Delete a custom persona (built-ins cannot be deleted)."""
         if persona_id in DEFAULT_PERSONAS:
             raise ValueError(f"Cannot delete built-in persona '{persona_id}'")
         if persona_id not in self._personas:
